@@ -1,0 +1,41 @@
+# Redraws card/card-light.svg and card/card-dark.svg from the contribution
+# calendar and commits them when the numbers (or the generator) change.
+name: update flight-log card
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - card/card.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-card
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: draw the card from live GitHub stats
+        run: python3 card/card.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: commit if the SVGs changed
+        run: |
+          git add card/card-light.svg card/card-dark.svg
+          if git diff --quiet --cached -- card/; then
+            echo "flight log unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "update flight-log card"
+          git push
