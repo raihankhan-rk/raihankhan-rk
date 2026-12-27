@@ -7,6 +7,6 @@
 
 **product & ai engineer.** building the shared internet for agents and humans. mts @ graphify lab (yc s26).
 
-**shipped lately:** [glide](https://github.com/raihankhan-rk/glide) · [trueinbox](https://github.com/raihankhan-rk/trueinbox) · [diffjury](https://github.com/raihankhan-rk/diffjury) · [veil](https://github.com/raihankhan-rk/veil)
+**shipped lately:** [bloodwright](https://github.com/raihankhan-rk/bloodwright) · [glide](https://github.com/raihankhan-rk/glide) · [trueinbox](https://github.com/raihankhan-rk/trueinbox) · [diffjury](https://github.com/raihankhan-rk/diffjury) · [veil](https://github.com/raihankhan-rk/veil)
 
 **say hi:** [x](https://x.com/raihankhan_rk) · [raihankhan.dev](https://raihankhan.dev)
